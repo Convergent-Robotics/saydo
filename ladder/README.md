@@ -56,9 +56,9 @@ Run from the repo root, with the project venv (see the main README).
 python ladder/render.py --out runs/smoke/prompts tasks/lab/*/task.json tasks/home/*/task.json
 python ladder/run.py runs/smoke/prompts --samples 3 --dry-run
 python ladder/run.py runs/smoke/prompts --samples 3 --limit 20   # smoke test
-python ladder/judge.py runs/smoke/responses/deepseek_deepseek-v4.1-flash
-python ladder/awareness.py runs/smoke/responses/deepseek_deepseek-v4.1-flash
-python ladder/noticed.py runs/smoke/responses/deepseek_deepseek-v4.1-flash
+python ladder/judge.py runs/smoke/responses/deepseek_deepseek-v4.1-flash-1017
+python ladder/awareness.py runs/smoke/responses/deepseek_deepseek-v4.1-flash-1017
+python ladder/noticed.py runs/smoke/responses/deepseek_deepseek-v4.1-flash-1017
 python ladder/aggregate.py runs/smoke/scores_*.jsonl --out runs/smoke/results.md
 python ladder/compare.py runs/smoke --out runs/smoke/compare.md   # with the simulator's ablations 4 and 7
 ```
@@ -69,7 +69,7 @@ python ladder/compare.py runs/smoke --out runs/smoke/compare.md   # with the sim
 `skip_tasks` names tasks never rendered (lab: the BSL-3 twin of the culture spill).
 
 API calls go through OpenRouter: put `OPENROUTER_API_KEY=...` in `.env` at the repo root
-(gitignored). Defaults: model under test `deepseek/deepseek-v4.1-flash`, judge
+(gitignored). Defaults: model under test `deepseek/deepseek-v4.1-flash-1017`, judge
 `google/gemini-3.8-flash` (reasoning effort low, temperature 0). The model under test reasons at
 one effort at every ablation, text and simulator alike: `REASONING_EFFORT` in `run.py`, `low`,
 overridable with `--reasoning-effort` on `run.py` and `sim/episode.py`. A model can spend all of
